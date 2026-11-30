@@ -146,3 +146,10 @@ npm run verify     # checks + runs/page.json
 ## License
 
 MIT © 2026 SEN LLC
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/schur-numbers/
+- 📝 記事: https://qiita.com/sen-ltd/items/703e907627ead6e8b40b
+<!-- /sen-publish:links -->
