@@ -1,0 +1,5 @@
+# A365191 (b-file synthesized from sequence entry)
+2 24
+3 94
+4 259
+5 593

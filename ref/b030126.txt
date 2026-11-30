@@ -1,0 +1,6 @@
+# A030126 (b-file synthesized from sequence entry)
+1 2
+2 5
+3 14
+4 45
+5 161

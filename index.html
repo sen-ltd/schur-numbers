@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Schur numbers — colour 1..n so that no colour contains x + y = z</title>
+    <meta
+      name="description"
+      content="Schur numbers in the browser: paint the numbers 1..n with k colours so that no colour contains x + y = z. A solver in a Web Worker, every sum-free colouring for up to four colours counted exhaustively (S(4) = 44, all 273 colourings), and a worker-thread count of sum-free subsets of 1..64 that rechecks OEIS A007865 and A085489."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141518'/%3E%3Crect x='4' y='11' width='7' height='10' rx='2' fill='%23338ced'/%3E%3Crect x='12.5' y='11' width='7' height='10' rx='2' fill='%23e76624'/%3E%3Crect x='21' y='11' width='7' height='10' rx='2' fill='%2300a888'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Schur numbers <span>no x + y = z in one colour</span></h1>
+        <p class="sub">
+          Paint the numbers 1, 2, …, <i>n</i> with <i>k</i> colours so that no colour contains three numbers with
+          <b>x + y = z</b> (x = y counts: 1 and 2 can't share a colour, since 1 + 1 = 2). In 1916 Issai Schur proved that
+          this always breaks down once <i>n</i> is large enough. The last <i>n</i> that still works is the
+          <em>Schur number</em> S(<i>k</i>): S(2) = 4, S(3) = 13, S(4) = 44, and S(5) = 160 took a 2-petabyte SAT proof
+          in 2017. Nobody knows S(6).
+        </p>
+        <p class="sub">
+          <b>Puzzle:</b> pick a colour and click numbers. Triples that break the rule light up in red. The
+          <em>weak</em> rule only forbids x + y = z with x ≠ y, and goes further: WS(3) = 23, WS(4) = 66.
+        </p>
+      </header>
+
+      <div id="wrap">
+        <div class="stage">
+          <h3>colour the numbers</h3>
+          <div class="panel">
+            <div class="controls">
+              <label class="sel">colours <select id="selK"></select></label>
+              <label class="sel">rule
+                <select id="selRule">
+                  <option value="strong">Schur (x + y = z, x = y allowed)</option>
+                  <option value="weak">weak (x ≠ y)</option>
+                </select>
+              </label>
+              <label class="sel">numbers 1 … <select id="selN"></select></label>
+            </div>
+            <div class="controls" id="palette"></div>
+            <div id="board"></div>
+            <div id="status" aria-live="polite"></div>
+            <div class="controls after">
+              <button id="btnClear">Clear</button>
+              <button id="btnHint">Hint</button>
+              <button id="btnSolve" class="primary">Solver</button>
+              <button id="btnRecord">Show a record colouring</button>
+              <button id="btnMore">n + 1</button>
+            </div>
+            <div id="solve" class="small"></div>
+            <div id="classes" class="small"></div>
+            <div id="triples" class="small"></div>
+          </div>
+
+          <h3>how many colourings? <span class="dim">— every one, counted (colours up to renaming)</span></h3>
+          <div class="panel">
+            <div id="countChart"></div>
+            <div id="countTab" class="small"></div>
+          </div>
+        </div>
+
+        <div class="side">
+          <h3>census <span class="dim">— exhaustive backtracking</span></h3>
+          <div class="panel" id="censusTab"></div>
+          <h3>sum-free subsets of 1 … n <span class="dim">— one colour, every set</span></h3>
+          <div class="panel" id="subsets"></div>
+          <h3>checks</h3>
+          <div class="panel" id="checks"></div>
+        </div>
+      </div>
+
+      <footer>
+        <a href="https://github.com/sen-ltd/schur-numbers">source</a> · MIT · <a href="https://sen.ltd/">SEN LLC</a> · OEIS
+        data (A045652, A072842, A007865, A085489) under CC BY-SA 4.0
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

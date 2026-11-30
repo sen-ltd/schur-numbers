@@ -1,0 +1,23 @@
+{
+  "name": "schur-numbers",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Schur numbers in the browser: colour 1..n so that no colour contains x + y = z, with a solver, an exhaustive census of every sum-free colouring for up to four colours, and a worker-thread count of sum-free subsets that rechecks OEIS A007865 and A085489. TypeScript, no runtime deps.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "census": "node tools/census.mts",
+    "subsets": "node tools/subsets.mts 64 64 11",
+    "verify": "node tools/verify.mts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.5"
+  },
+  "license": "MIT"
+}

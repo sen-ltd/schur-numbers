@@ -1,0 +1,70 @@
+{
+ "checks": [
+  {
+   "claim": "Schur numbers S(1..4) = 1, 4, 13, 44 (OEIS A045652; A030126 = S + 1)",
+   "ok": true,
+   "result": "census: 1, 4, 13, 44; b-files: 1, 4, 13, 44"
+  },
+  {
+   "claim": "Weak Schur numbers WS(1..3) = 2, 8, 23 (OEIS A072842)",
+   "ok": true,
+   "result": "census: 2, 8, 23; b-file: 2, 8, 23, 66 (WS(4) = 66 is beyond this census)"
+  },
+  {
+   "claim": "There are exactly 273 ways to split 1..44 into four sum-free sets (Baumert 1965)",
+   "ok": true,
+   "result": "census found 273 colourings of 1..44 (colours up to renaming) among 220,859,322 search nodes"
+  },
+  {
+   "claim": "1..13 splits into three sum-free sets in exactly 3 ways; 1..23 into three weakly sum-free sets in exactly 3 ways",
+   "ok": true,
+   "result": "3 and 3; e.g. {1, 4, 7, 10, 13}, {2, 3, 11, 12}, {5, 6, 8, 9}"
+  },
+  {
+   "claim": "The 273 colourings of 1..44 fall into 23 families linked by recolouring one number at a time",
+   "ok": true,
+   "result": "family sizes 26, 24, 24, 20, 16, 12, 12, 12, 12, 12, 12, 12, 10, 9, 8, 8, 8, 8, 8, 6, 6, 4, 4; with colours named in order of first use only 1 and 2 keep one colour in all 273 (every number from 3 to 44 changes colour somewhere)"
+  },
+  {
+   "claim": "Every record colouring is sum-free, uses all k colours, and n + 1 fits in no colour",
+   "ok": true,
+   "result": "283 colourings rechecked with conflicts() / wouldConflict(): 0 bad, 0 extendable"
+  },
+  {
+   "claim": "With four named colours there are 273 × 4! = 6552 colourings of 1..44",
+   "ok": true,
+   "result": "labelled count at n = 44: 6552; peak of the canonical count: 23,451,523 at n = 27"
+  },
+  {
+   "claim": "Sum-free subsets of {1..n}, Schur rule, n = 0..64 (OEIS A007865)",
+   "ok": true,
+   "result": "65/65 terms equal the b-file (which goes to n = 88); a(64) = 43,297,822,681, 115,861,262,359 nodes in 9.7 min"
+  },
+  {
+   "claim": "Sum-free subsets of {1..n}, weak rule (x ≠ y), n = 0..64 (OEIS A085489)",
+   "ok": true,
+   "result": "65/65 terms equal the b-file (which goes to n = 75); a(64) = 97,904,090,620, 250,946,230,872 nodes in 20.5 min"
+  },
+  {
+   "claim": "Cameron–Erdős (proved by Green and Sapozhenko): the count is c · 2^(n/2) in the limit, one constant for even n and another for odd n",
+   "ok": true,
+   "result": "count / 2^(n/2) at n = 62, 63, 64: 10.388, 11.112, 10.081. Odd n sits above both even neighbours for every n in 20..64. Neither series has settled: the ratio peaks at n = 36 (even, 13.505) and n = 39 (odd, 14.495) and has fallen at every step since n = 42 (a(n) / a(n−2) = 1.941 at n = 64, not yet 2)"
+  },
+  {
+   "claim": "WS(4): tree too big to finish; the Knuth estimate agrees with the exact count where both exist",
+   "ok": true,
+   "result": "n = 24: exact 1,241,347,365, estimate 1,239,642,186; whole tree ≈ 1.2e+12 nodes"
+  },
+  {
+   "claim": "S(5): tree too big to finish; the Knuth estimate agrees with the exact count where both exist",
+   "ok": true,
+   "result": "n = 18: exact 250,367,308, estimate 250,154,980; whole tree ≈ 6.1e+23 nodes"
+  },
+  {
+   "claim": "The per-n colouring counts are not in OEIS (searched 2026-12-01)",
+   "ok": true,
+   "result": "Schur, 3 colours: 1,1,3,5,11,20,43,48,91,50… · Schur, 4 colours: 1,1,3,6,19,54,181,426,1395,2964… · weak, 3 colours: 1,2,4,11,27,63,136,290,525,920…"
+  }
+ ],
+ "date": "2026-11-30T23:47:23.078Z"
+}
